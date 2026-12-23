@@ -1,0 +1,8 @@
+REG SLAYER 9.0.22 → 9.0.23 Beta
+
+- James D. Martin-Skyline deer weapons now follow the 2026-27 Outdoor Alabama AREA permit. Zones A and B use the same calendar.
+- Rifle was only coded Dec. 10-13. The permit also opens rifle Nov. 21-22 and Nov. 28-29 (either sex), and bucks-only Dec. 17-20, Dec. 24-27, Dec. 31-Jan. 3, Jan. 7-10, and Jan. 21-24.
+- Primitive adds Dec. 3-6. Archery stays closed on the Nov. 14-15 youth gun days and follows the bucks-only rule on bucks-only gun days.
+- Antlered bucks: 3+ points, 1 inch or longer, on one main beam. Youth gun days have no antler restriction.
+- Mt. Longleaf NWR segment is no longer coded as a full rifle season. The Choccolocco AREA map labels that piece no gun deer.
+- Shell reg-slayer-shell-v222.

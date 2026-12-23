@@ -12005,7 +12005,7 @@
     <div class="brand-logo-wrap">
       <div class="brand-title" id="brand-title-text">Reg <span>Slayer</span></div>
       <div class="brand-tagline" id="brand-tagline-text">Know before you go</div>
-      <span class="brand-version" aria-label="Version 9.0.22 Beta">V9.0.22 Beta</span>
+      <span class="brand-version" aria-label="Version 9.0.23 Beta">V9.0.23 Beta</span>
     </div>
     <div class="brand-header-actions">
       <button type="button" class="brand-report-btn" id="brand-report-issue-btn" title="Report a problem with the app">Report an issue</button>
@@ -13718,7 +13718,7 @@
 
   <script>
     // ========== STATE ==========
-    const APP_VERSION = '9.0.22-beta';
+    const APP_VERSION = '9.0.23-beta';
     /** Site brand: 'hunt' (huntslayer.com) or 'reg' (regslayer.com) — drives first-launch defaults only. */
     const SITE_ID = 'reg';
     try { document.documentElement.classList.add('site-' + SITE_ID); } catch (eSiteCls) {}
@@ -14751,14 +14751,17 @@
         ]
       },
       {
+        /* 2026-27 Choccolocco AREA map labels this piece
+           "ZONE B (Mt. Longleaf NWR) — NO GUN Deer Hunting". */
         match: /mountain\s*longleaf/i,
-        allow: ['Archery', 'Gun', 'Primitive'],
+        allow: ['Archery', 'Primitive'],
         archeryOnly: false,
-        antlerRestriction: 'Choccolocco WMA rules typically require 4+ points on one antler for bucks (confirm current permit).',
+        antlerRestriction: 'Antlered bucks need 4+ points (1 inch or longer) on one main beam. 2026-27 Choccolocco AREA permit. This segment is no gun deer.',
         seasons: [
-          { weapon: 'Archery', land: 'Either', start: '2026-10-15', end: '2027-02-10', target: "Hunter's Choice", limit: '1 deer/day', notes: 'Under Choccolocco WMA permit; some city-limit segments archery-only.' },
-          { weapon: 'Primitive', land: 'Either', start: '2026-11-16', end: '2026-11-20', target: "Hunter's Choice", limit: '1 deer/day', notes: 'Confirm current Choccolocco / ML NWR permit dates.' },
-          { weapon: 'Gun', land: 'Either', start: '2026-11-21', end: '2027-02-10', target: 'Bucks / unit rules', limit: '1 deer/day', notes: 'Confirm current Choccolocco gun schedule and open segments.' }
+          { weapon: 'Archery', land: 'Either', start: '2026-10-01', end: '2026-10-30', target: "Hunter's Choice", limit: '1/day', notes: 'Mt. Longleaf segment. No modern gun deer. Archery closed on the youth gun days.' },
+          { weapon: 'Archery', land: 'Either', start: '2026-11-02', end: '2027-01-15', target: "Hunter's Choice", limit: '1/day', notes: 'Mt. Longleaf segment. No modern gun deer. On Choccolocco gun days, archery follows that gun hunt sex rule.' },
+          { weapon: 'Archery', land: 'Either', start: '2027-01-16', end: '2027-01-27', target: 'Antlered Bucks Only', limit: '1 buck/day', notes: 'Mt. Longleaf segment. Bucks only. No modern gun deer.' },
+          { weapon: 'Primitive', land: 'Either', start: '2026-11-02', end: '2026-11-06', target: "Hunter's Choice", limit: '1/day', notes: 'Primitive weapons only. Not a modern rifle. 2026-27 Choccolocco AREA permit.' }
         ]
       },
       {
@@ -14795,14 +14798,40 @@
         ]
       },
       {
+        /* James D. Martin-Skyline. Zones A and B share this calendar.
+           Outdoor Alabama 2026-27 AREA permit (September 2026 – August 2027):
+           2026_27_D2-James D. Martin-Skyline WMA5 ADA.pdf */
         match: /skyline|james\s*d\.?\s*martin/i,
-        allow: ['Archery', 'Gun', 'Primitive'],
+        allow: ['Archery', 'Gun', 'Primitive', 'Youth'],
         archeryOnly: false,
-        antlerRestriction: 'Antlered bucks: 3+ points on one side (Skyline WMA).',
+        hasWmaZones: true,
+        antlerRestriction: 'Antlered bucks need 3+ points (1 inch or longer) on one main beam. Youth gun days (Nov. 14-15) have no antler restriction. 2026-27 Skyline AREA permit.',
         seasons: [
-          { weapon: 'Archery', land: 'Either', start: '2026-10-15', end: '2027-02-10', target: "Hunter's Choice", limit: '1/day' },
-          { weapon: 'Primitive', land: 'Either', start: '2026-11-16', end: '2026-11-20', target: "Hunter's Choice", limit: '1/day' },
-          { weapon: 'Gun', land: 'Either', start: '2026-12-10', end: '2026-12-13', target: 'Bucks Only', limit: '1/day' }
+          { weapon: 'Archery', land: 'Either', start: '2026-10-15', end: '2026-11-13', target: "Hunter's Choice", limit: '1/day', wmaZones: ['A', 'B'], notes: 'Zones A and B. Closed on youth gun days. 2026-27 Skyline AREA permit.' },
+          { weapon: 'Archery', land: 'Either', start: '2026-11-16', end: '2026-12-09', target: "Hunter's Choice", limit: '1/day', wmaZones: ['A', 'B'], notes: 'Zones A and B. On a gun day, archery follows that gun hunt sex rule.' },
+          { weapon: 'Archery', land: 'Either', start: '2026-12-14', end: '2026-12-16', target: "Hunter's Choice", limit: '1/day', wmaZones: ['A', 'B'], notes: 'Zones A and B.' },
+          { weapon: 'Archery', land: 'Either', start: '2026-12-21', end: '2026-12-23', target: "Hunter's Choice", limit: '1/day', wmaZones: ['A', 'B'], notes: 'Zones A and B.' },
+          { weapon: 'Archery', land: 'Either', start: '2026-12-28', end: '2026-12-30', target: "Hunter's Choice", limit: '1/day', wmaZones: ['A', 'B'], notes: 'Zones A and B.' },
+          { weapon: 'Archery', land: 'Either', start: '2027-01-04', end: '2027-01-06', target: "Hunter's Choice", limit: '1/day', wmaZones: ['A', 'B'], notes: 'Zones A and B.' },
+          { weapon: 'Archery', land: 'Either', start: '2027-01-11', end: '2027-01-20', target: "Hunter's Choice", limit: '1/day', wmaZones: ['A', 'B'], notes: 'Zones A and B.' },
+          { weapon: 'Archery', land: 'Either', start: '2027-01-25', end: '2027-02-10', target: "Hunter's Choice", limit: '1/day', wmaZones: ['A', 'B'], notes: 'Zones A and B.' },
+          { weapon: 'Archery', land: 'Either', start: '2026-12-10', end: '2026-12-13', target: 'Antlered Bucks Only', limit: '1 buck/day', wmaZones: ['A', 'B'], notes: 'Archery legal this gun weekend. Bucks only, same as the gun hunt.' },
+          { weapon: 'Archery', land: 'Either', start: '2026-12-17', end: '2026-12-20', target: 'Antlered Bucks Only', limit: '1 buck/day', wmaZones: ['A', 'B'], notes: 'Archery legal. Bucks only. Check station Dec. 19, 9 a.m. to 7 p.m.' },
+          { weapon: 'Archery', land: 'Either', start: '2026-12-24', end: '2026-12-27', target: 'Antlered Bucks Only', limit: '1 buck/day', wmaZones: ['A', 'B'], notes: 'Archery legal. Bucks only. Check station Dec. 26-27, 9 a.m. to 7 p.m.' },
+          { weapon: 'Archery', land: 'Either', start: '2026-12-31', end: '2027-01-03', target: 'Antlered Bucks Only', limit: '1 buck/day', wmaZones: ['A', 'B'], notes: 'Archery legal. Bucks only. Check station Jan. 2-3, 9 a.m. to 7 p.m.' },
+          { weapon: 'Archery', land: 'Either', start: '2027-01-07', end: '2027-01-10', target: 'Antlered Bucks Only', limit: '1 buck/day', wmaZones: ['A', 'B'], notes: 'Archery legal. Bucks only. Check station Jan. 9-10, 9 a.m. to 7 p.m.' },
+          { weapon: 'Archery', land: 'Either', start: '2027-01-21', end: '2027-01-24', target: 'Antlered Bucks Only', limit: '1 buck/day', wmaZones: ['A', 'B'], notes: 'Archery legal. Bucks only. Check station Jan. 23-24, 9 a.m. to 7 p.m.' },
+          { weapon: 'Youth', land: 'Either', start: '2026-11-14', end: '2026-11-15', target: "Hunter's Choice", limit: '1/day', wmaZones: ['A', 'B'], notes: 'Youth gun. No antler restriction. Archery is closed these days.' },
+          { weapon: 'Primitive', land: 'Either', start: '2026-11-16', end: '2026-11-20', target: "Hunter's Choice", limit: '1/day', wmaZones: ['A', 'B'], notes: 'Zones A and B. Antler restriction applies.' },
+          { weapon: 'Primitive', land: 'Either', start: '2026-12-03', end: '2026-12-06', target: "Hunter's Choice", limit: '1/day', wmaZones: ['A', 'B'], notes: 'Zones A and B. Antler restriction applies.' },
+          { weapon: 'Gun', land: 'Either', start: '2026-11-21', end: '2026-11-22', target: "Hunter's Choice", limit: '1/day', wmaZones: ['A', 'B'], notes: 'Zones A and B. Check station both days, 9 a.m. to 7 p.m.' },
+          { weapon: 'Gun', land: 'Either', start: '2026-11-28', end: '2026-11-29', target: "Hunter's Choice", limit: '1/day', wmaZones: ['A', 'B'], notes: 'Zones A and B. Check station both days, 9 a.m. to 7 p.m.' },
+          { weapon: 'Gun', land: 'Either', start: '2026-12-10', end: '2026-12-13', target: 'Antlered Bucks Only', limit: '1 buck/day', wmaZones: ['A', 'B'], notes: 'Zones A and B. Bucks only. No dog deer. No buckshot.' },
+          { weapon: 'Gun', land: 'Either', start: '2026-12-17', end: '2026-12-20', target: 'Antlered Bucks Only', limit: '1 buck/day', wmaZones: ['A', 'B'], notes: 'Zones A and B. Check station Dec. 19, 9 a.m. to 7 p.m.' },
+          { weapon: 'Gun', land: 'Either', start: '2026-12-24', end: '2026-12-27', target: 'Antlered Bucks Only', limit: '1 buck/day', wmaZones: ['A', 'B'], notes: 'Zones A and B. Check station Dec. 26-27, 9 a.m. to 7 p.m.' },
+          { weapon: 'Gun', land: 'Either', start: '2026-12-31', end: '2027-01-03', target: 'Antlered Bucks Only', limit: '1 buck/day', wmaZones: ['A', 'B'], notes: 'Zones A and B. Check station Jan. 2-3, 9 a.m. to 7 p.m.' },
+          { weapon: 'Gun', land: 'Either', start: '2027-01-07', end: '2027-01-10', target: 'Antlered Bucks Only', limit: '1 buck/day', wmaZones: ['A', 'B'], notes: 'Zones A and B. Check station Jan. 9-10, 9 a.m. to 7 p.m.' },
+          { weapon: 'Gun', land: 'Either', start: '2027-01-21', end: '2027-01-24', target: 'Antlered Bucks Only', limit: '1 buck/day', wmaZones: ['A', 'B'], notes: 'Zones A and B. Check station Jan. 23-24, 9 a.m. to 7 p.m.' }
         ]
       },
       /*
@@ -17199,11 +17228,32 @@
       { locId: 1, weapon: "Primitive", land: "Either", start: "2026-11-02", end: "2026-11-06", target: "Hunter's Choice", limit: "1/day" },
       { locId: 1, weapon: "Gun", land: "Either", start: "2026-11-07", end: "2026-11-08", target: "Hunter's Choice", limit: "1/day", notes: "Gun doe hunt — check station. Confirm 2026-27 AREA permit." },
       { locId: 1, weapon: "Gun", land: "Either", start: "2026-11-19", end: "2026-11-22", target: "Bucks Only", limit: "1/day", notes: "Confirm current Black Warrior gun dates on AREA permit." },
-      // —— Skyline WMA ——
-      { locId: 2, weapon: "Archery", land: "Either", start: "2026-10-15", end: "2027-02-10", target: "Hunter's Choice", limit: "1/day", notes: "Antlered bucks: 3+ points one side (Skyline). Confirm AREA permit." },
-      { locId: 2, weapon: "Youth", land: "Either", start: "2026-11-14", end: "2026-11-15", target: "Hunter's Choice", limit: "1/day" },
+      // —— Skyline WMA (same dates as UNIT_DEER_PROFILES; 2026-27 AREA permit) ——
+      { locId: 2, weapon: "Archery", land: "Either", start: "2026-10-15", end: "2026-11-13", target: "Hunter's Choice", limit: "1/day", notes: "Skyline Zones A and B. Closed on youth gun days." },
+      { locId: 2, weapon: "Archery", land: "Either", start: "2026-11-16", end: "2026-12-09", target: "Hunter's Choice", limit: "1/day", notes: "On a gun day, archery follows that gun hunt sex rule." },
+      { locId: 2, weapon: "Archery", land: "Either", start: "2026-12-14", end: "2026-12-16", target: "Hunter's Choice", limit: "1/day" },
+      { locId: 2, weapon: "Archery", land: "Either", start: "2026-12-21", end: "2026-12-23", target: "Hunter's Choice", limit: "1/day" },
+      { locId: 2, weapon: "Archery", land: "Either", start: "2026-12-28", end: "2026-12-30", target: "Hunter's Choice", limit: "1/day" },
+      { locId: 2, weapon: "Archery", land: "Either", start: "2027-01-04", end: "2027-01-06", target: "Hunter's Choice", limit: "1/day" },
+      { locId: 2, weapon: "Archery", land: "Either", start: "2027-01-11", end: "2027-01-20", target: "Hunter's Choice", limit: "1/day" },
+      { locId: 2, weapon: "Archery", land: "Either", start: "2027-01-25", end: "2027-02-10", target: "Hunter's Choice", limit: "1/day" },
+      { locId: 2, weapon: "Archery", land: "Either", start: "2026-12-10", end: "2026-12-13", target: "Antlered Bucks Only", limit: "1 buck/day" },
+      { locId: 2, weapon: "Archery", land: "Either", start: "2026-12-17", end: "2026-12-20", target: "Antlered Bucks Only", limit: "1 buck/day" },
+      { locId: 2, weapon: "Archery", land: "Either", start: "2026-12-24", end: "2026-12-27", target: "Antlered Bucks Only", limit: "1 buck/day" },
+      { locId: 2, weapon: "Archery", land: "Either", start: "2026-12-31", end: "2027-01-03", target: "Antlered Bucks Only", limit: "1 buck/day" },
+      { locId: 2, weapon: "Archery", land: "Either", start: "2027-01-07", end: "2027-01-10", target: "Antlered Bucks Only", limit: "1 buck/day" },
+      { locId: 2, weapon: "Archery", land: "Either", start: "2027-01-21", end: "2027-01-24", target: "Antlered Bucks Only", limit: "1 buck/day" },
+      { locId: 2, weapon: "Youth", land: "Either", start: "2026-11-14", end: "2026-11-15", target: "Hunter's Choice", limit: "1/day", notes: "No antler restriction." },
       { locId: 2, weapon: "Primitive", land: "Either", start: "2026-11-16", end: "2026-11-20", target: "Hunter's Choice", limit: "1/day" },
-      { locId: 2, weapon: "Gun", land: "Either", start: "2026-12-10", end: "2026-12-13", target: "Bucks Only", limit: "1/day", notes: "Confirm Skyline gun dates on current AREA permit." },
+      { locId: 2, weapon: "Primitive", land: "Either", start: "2026-12-03", end: "2026-12-06", target: "Hunter's Choice", limit: "1/day" },
+      { locId: 2, weapon: "Gun", land: "Either", start: "2026-11-21", end: "2026-11-22", target: "Hunter's Choice", limit: "1/day", notes: "Check station both days." },
+      { locId: 2, weapon: "Gun", land: "Either", start: "2026-11-28", end: "2026-11-29", target: "Hunter's Choice", limit: "1/day", notes: "Check station both days." },
+      { locId: 2, weapon: "Gun", land: "Either", start: "2026-12-10", end: "2026-12-13", target: "Antlered Bucks Only", limit: "1 buck/day", notes: "2026-27 Skyline AREA permit." },
+      { locId: 2, weapon: "Gun", land: "Either", start: "2026-12-17", end: "2026-12-20", target: "Antlered Bucks Only", limit: "1 buck/day", notes: "Check station Dec. 19." },
+      { locId: 2, weapon: "Gun", land: "Either", start: "2026-12-24", end: "2026-12-27", target: "Antlered Bucks Only", limit: "1 buck/day", notes: "Check station Dec. 26-27." },
+      { locId: 2, weapon: "Gun", land: "Either", start: "2026-12-31", end: "2027-01-03", target: "Antlered Bucks Only", limit: "1 buck/day", notes: "Check station Jan. 2-3." },
+      { locId: 2, weapon: "Gun", land: "Either", start: "2027-01-07", end: "2027-01-10", target: "Antlered Bucks Only", limit: "1 buck/day", notes: "Check station Jan. 9-10." },
+      { locId: 2, weapon: "Gun", land: "Either", start: "2027-01-21", end: "2027-01-24", target: "Antlered Bucks Only", limit: "1 buck/day", notes: "Check station Jan. 23-24." },
       // —— Wheeler NWR ——
       { locId: 3, weapon: "Archery", land: "Either", start: "2026-10-15", end: "2027-02-15", target: "Either Sex", limit: "State limits", notes: "Wheeler North. Archery / flintlock only. NO SUNDAY HUNTING. Confirm FWS brochure." },
       { locId: 3, weapon: "Primitive", land: "Either", start: "2026-10-15", end: "2027-02-15", target: "Either Sex", limit: "State limits", notes: "Flintlock .40+ only. No Sunday." },
